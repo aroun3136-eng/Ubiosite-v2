@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ubio and co – Produits Naturels</title>
+<style>
+:root {
+  --primary-color: #0f3d2e;
+  --secondary-color: #25d366;
+  --text-color: #222;
+  --background-color: #f7f7f7;
+  --font-family: 'Montserrat', Arial, sans-serif;
+}
+body {
+  font-family: var(--font-family);
+  background: var(--background-color);
+  color: var(--text-color);
+  margin:0;
+  padding-bottom:70px; /* espace pour menu bas */
+}
+nav {
+  background: var(--primary-color);
+  color: #fff;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 2px solid #fff;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  text-align: center;
+}
+nav a:hover { text-decoration: underline; }
+nav .logo img { height:40px; vertical-align: middle; }
+nav .logo span { font-size: 14px; color:#fff; margin-left:8px; vertical-align: middle; }
+
+section { padding:60px 20px; max-width:1100px; margin:auto; }
+h1,h2{text-align:center;margin-bottom:20px;}
+
+.hero{background:#e6f3ef;text-align:center;padding:80px 20px;position:relative}
+.hero img,.hero video{width:100%;max-height:400px;object-fit:cover;border-radius:16px}
+.hero p{max-width:700px;margin:15px auto;font-size:18px}
+
+.catalogue{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.card img{width:100%;border-radius:12px;margin-bottom:10px}
+.card h3{margin-top:0}
+.card p{font-size:15px;margin:5px 0}
+.card a, .card button{display:inline-block;margin-top:10px;background:var(--primary-color);color:#fff;padding:10px 15px;border-radius:10px;text-decoration:none;border:none;cursor:pointer;font-size:14px}
+.card .price-old{color:#888;text-decoration:line-through;margin-left:10px}
+.select-city{margin-top:10px;padding:8px;border-radius:8px;border:1px solid #ccc;width:100%}
+
+.about, .contact{background:#fff;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:40px}
+.testimonial img{width:100%;border-radius:12px;margin-bottom:10px}
+.testimonial p{font-size:15px;text-align:center}
+
+footer{background:var(--primary-color);color:#fff;text-align:center;padding:20px;margin-top:40px}
+.whatsapp-float{position:fixed;bottom:80px;right:20px;background:var(--secondary-color);color:#fff;padding:15px 18px;border-radius:50%;font-size:22px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+
+<!-- Menu bas -->
+<nav>
+  <div class="logo">
+    <img src="logo.png" alt="UBIO Logo">
+    <span>ubio and co</span>
+  </div>
+  <a href="#accueil">Accueil</a>
+  <a href="#catalogue">Catalogue</a>
+  <a href="#conseils">Conseils</a>
+  <a href="#apropos">À‑propos</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="accueil" class="hero">
+  <img src="https://via.placeholder.com/1100x400.png?text=UBIO+Produits+Naturels" alt="UBIO Produits Naturels">
+  <h1>Produits naturels pour cheveux et bien‑être</h1>
+  <p>Huiles, sérums et soins capillaires naturels conçus pour nourrir, fortifier et stimuler la pousse des cheveux.</p>
+</section>
+
+<section id="catalogue">
+  <h2>Catalogue</h2>
+  <input type="text" id="searchInput" placeholder="Rechercher un produit..." style="width:100%;padding:10px;margin-bottom:20px;border-radius:8px;border:1px solid #ccc;font-size:16px">
+  <div class="catalogue" id="catalogueItems">
+
+    <!-- Produit 1 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200.png?text=Huile+Chébé" alt="Huile Chébé">
+      <h3>Huile Chébé</h3>
+      <p><strong>Prix promo : 30 000 FC</strong> <span class="price-old">32 000 FC</span></p>
+      <p>Nourrit, fortifie et réduit la casse. Idéale pour les cheveux secs et cassants.</p>
+      <label>Ville de livraison :</label>
+      <select class="select-city" id="city1">
+        <option value="Lubumbashi">Lubumbashi (+5000 FC livraison)</option>
+        <option value="Autres">Autres villes (frais agence à payer)</option>
+      </select>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite commander l'Huile Chébé.">Commander</a>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite faire une réservation pour Huile Chébé.">Demander une réservation</a>
+    </div>
+
+    <!-- Produit 2 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200.png?text=Huile+Ultra+Pousse" alt="Huile Ultra Pousse">
+      <h3>Huile Ultra Pousse</h3>
+      <p><strong>Prix promo : 33 000 FC</strong> <span class="price-old">35 000 FC</span></p>
+      <p>Stimule la pousse, épaissit la fibre capillaire et redonne de la vitalité.</p>
+      <label>Ville de livraison :</label>
+      <select class="select-city" id="city2">
+        <option value="Lubumbashi">Lubumbashi (+5000 FC livraison)</option>
+        <option value="Autres">Autres villes (frais agence à payer)</option>
+      </select>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite commander l'Huile Ultra Pousse.">Commander</a>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite faire une réservation pour Huile Ultra Pousse.">Demander une réservation</a>
+    </div>
+
+    <!-- Produit 3 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200.png?text=Sérum+Naturel" alt="Sérum Naturel">
+      <h3>Sérum Naturel</h3>
+      <p><strong>Prix promo : 28 000 FC</strong> <span class="price-old">30 000 FC</span></p>
+      <p>Hydrate le cuir chevelu, apaise et protège contre la casse.</p>
+      <label>Ville de livraison :</label>
+      <select class="select-city" id="city3">
+        <option value="Lubumbashi">Lubumbashi (+5000 FC livraison)</option>
+        <option value="Autres">Autres villes (frais agence à payer)</option>
+      </select>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite commander le Sérum Naturel.">Commander</a>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite faire une réservation pour Sérum Naturel.">Demander une réservation</a>
+    </div>
+
+    <!-- Produit 4 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200.png?text=Huile+Argan" alt="Huile Argan">
+      <h3>Huile Argan</h3>
+      <p><strong>Prix promo : 38 000 FC</strong> <span class="price-old">40 000 FC</span></p>
+      <p>Nourrit intensément, protège et fait briller les cheveux.</p>
+      <label>Ville de livraison :</label>
+      <select class="select-city" id="city4">
+        <option value="Lubumbashi">Lubumbashi (+5000 FC livraison)</option>
+        <option value="Autres">Autres villes (frais agence à payer)</option>
+      </select>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite commander l'Huile Argan.">Commander</a>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite faire une réservation pour Huile Argan.">Demander une réservation</a>
+    </div>
+
+    <!-- Produit 5 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200.png?text=Huile+Ricin" alt="Huile Ricin">
+      <h3>Huile Ricin</h3>
+      <p><strong>Prix promo : 26 000 FC</strong> <span class="price-old">28 000 FC</span></p>
+      <p>Renforce les racines, réduit la casse et favorise la pousse.</p>
+      <label>Ville de livraison :</label>
+      <select class="select-city" id="city5">
+        <option value="Lubumbashi">Lubumbashi (+5000 FC livraison)</option>
+        <option value="Autres">Autres villes (frais agence à payer)</option>
+      </select>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite commander l'Huile Ricin.">Commander</a>
+      <a href="https://wa.me/243976875472?text=Bonjour UBIO, je souhaite faire une réservation pour Huile Ricin.">Demander une réservation</a>
+    </div>
+
+  </div>
+
+  <!-- Témoignages -->
+  <h2>Témoignages</h2>
+  <div class="testimonials">
+    <div class="testimonial">
+      <img src="https://via.placeholder.com/300x200.png?text=Client+1" alt="Client 1">
+      <p>"Mes cheveux n'ont jamais été aussi forts et brillants !" – Marie</p>
+    </div>
+    <div class="testimonial">
+      <img src="https://via.placeholder.com/300x200.png?text=Client+2" alt="Client 2">
+      <p>"Les huiles UBIO ont transformé ma routine capillaire." – Jean</p>
+    </div>
+  </div>
+</section>
+
+<!-- Section conseils capillaires -->
+<section id="conseils" class="about">
+  <h2>Conseils pour prendre soin de vos cheveux et stimuler la pousse</h2>
+  <p style="max-width:800px;margin:auto;text-align:center">
+    <!-- Texte pédagogique -->
+    Écrivez ici vos conseils, routines, astuces naturelles pour avoir des cheveux plus forts, sains et favoriser leur croissance.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:20px">
+    <img src="https://via.placeholder.com/300x200.png?text=Conseil+1" alt="Conseil 1" style="border-radius:12px;max-width:300px;width:100%">
+    <img src="https://via.placeholder.com/300x200.png?text=Conseil+2" alt="Conseil 2" style="border-radius:12px;max-width:300px;width:100%">
+  </div>
+</section>
+
+<section id="apropos" class="about">
+<h2>À‑propos</h2>
+<p style="max-width:800px;margin:auto;text-align:center">
+ubio and co est une marque dédiée aux produits capillaires naturels. Nos formules sont inspirées des traditions africaines et conçues pour offrir des résultats visibles et durables.
+</p>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact</h2>
+<p style="text-align:center">📞 Téléphone : +243976875472</p>
+<p style="text-align:center">📍 Lubumbashi – arrêt Kasapa Campus Home 10 Unilu</p>
+<p style="text-align:center">
+<a href="https://wa.me/243976875472">Nous écrire sur WhatsApp</a>
+</p>
+</section>
+
+<footer>
+<p>© 2025 ubio and co – Produits naturels</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/243976875472">💬</a>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const catalogueItems = document.getElementById('catalogueItems');
+const cards = catalogueItems.getElementsByClassName('card');
+searchInput.addEventListener('keyup', function() {
+  const filter = searchInput.value.toLowerCase();
+  Array.from(cards).forEach(function(card) {
+    const title = card.getElementsByTagName('h3')[0].innerText.toLowerCase();
+    card.style.display = title.indexOf(filter) > -1 ? '' : 'none';
+  });
+});
+</script>
+
+</body>
+                                         </html>
